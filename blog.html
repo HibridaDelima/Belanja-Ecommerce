@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blog - Ziv Passen</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Font Poppins (untuk teks umum) -->
+  <link 
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" 
+    rel="stylesheet" 
+  />
+  <!-- Font Cinzel Decorative (untuk brand 'zivpassen') -->
+  <link 
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap" 
+    rel="stylesheet"
+  >
+  <!-- Font Awesome (untuk ikon) -->
+  <link 
+    rel="stylesheet" 
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+  >
+  <style>
+    /* RESET CSS */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #dac47d; /* Warna keemasan */
+      color: #333;
+    }
+
+    /****************************************
+     * NAVIGATION BAR (Lebih mewah & unik)
+     ****************************************/
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(90deg, #1a1a1a 0%, #000 100%);
+      padding: 15px 50px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+    /* Brand di kiri */
+    .nav-left {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 1.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #dac47d;
+      letter-spacing: 2px;
+    }
+    /* Menu di kanan */
+    .nav-right a {
+      margin-left: 30px;
+      text-decoration: none;
+      color: #dac47d;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+    .nav-right a:hover {
+      color: #fff;
+    }
+
+    /****************************************
+     * MAIN CONTENT
+     ****************************************/
+    .container {
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    /****************************************
+     * SEARCH BAR (Lebih besar & modern)
+     ****************************************/
+    .search-bar {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .search-container {
+      display: inline-block;
+      position: relative;
+      width: 500px; /* Lebar lebih besar */
+      max-width: 80%;
+    }
+    .search-container input {
+      width: 100%;
+      padding: 12px 50px 12px 15px; 
+      border-radius: 30px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+    .search-container input:focus {
+      border-color: #999;
+    }
+    /* Ikon search di dalam input */
+    .search-container i {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #999;
+      cursor: pointer;
+    }
+
+    /****************************************
+     * BLOG WRAPPER
+     ****************************************/
+    .blog-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .blog-card {
+      background-color: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+    .blog-card:hover {
+      transform: translateY(-3px);
+    }
+
+    /* Video alih-alih gambar */
+    .blog-video {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      background: #000;
+      display: block;
+    }
+
+    /* Blog content */
+    .blog-content {
+      padding: 20px;
+    }
+    .blog-content h2 {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .blog-content p {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #555;
+    }
+
+    /* FULL ARTICLE (HIDDEN BY DEFAULT) */
+    .full-article {
+      display: none;
+      margin-top: 10px;
+    }
+    .full-article p {
+      margin-bottom: 10px;
+    }
+
+    /* READ MORE BUTTON */
+    .read-more-btn {
+      margin-top: 10px;
+      padding: 8px 15px;
+      border: none;
+      border-radius: 4px;
+      background-color: #333;
+      color: #fff;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .read-more-btn:hover {
+      background-color: #555;
+    }
+
+    @media screen and (max-width: 768px) {
+      .blog-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .search-container {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-left">zivpassen</div>
+  <div class="nav-right">
+    <a href="index.php">Home</a>
+    <a href="cart.php">Shop</a>
+  </div>
+</nav>
+
+<!-- MAIN CONTAINER -->
+<div class="container">
+  <!-- SEARCH BAR -->
+  <div class="search-bar">
+    <div class="search-container">
+      <input 
+        type="text" 
+        id="blogSearch" 
+        placeholder="Search blog..."
+        onkeyup="searchBlog()"
+      />
+      <i class="fas fa-search" onclick="searchBlog()"></i>
+    </div>
+  </div>
+
+  <!-- BLOG WRAPPER -->
+  <div class="blog-wrapper" id="blogWrapper">
+    <!-- Blog 1 -->
+    <div 
+      class="blog-card" 
+      id="blog1"
+      data-blog-content="tailored just for you perfect fit made with precision by ziv passen article"
+    >
+      <!-- Ganti Gambar Jadi Video -->
+      <video class="blog-video" autoplay muted loop poster="poster1.jpg">
+        <source src="asset/jasintro.mp4" type="video/mp4">
+        <!-- Jika browser tidak mendukung video -->
+        Your browser does not support HTML5 video.
+      </video>
+
+      <div class="blog-content">
+        <h2>Tailored Just for You</h2>
+        <p>
+          Perfect Fit,<br />
+          Made with precision by Ziv Passen.
+        </p>
+        <div class="full-article">
+          <p>
+            <strong>Full Article : </strong>The Essence of Custom-Made Clothing
+
+            Formal wear such as suits, vests, and ties have long been symbols of elegance and professionalism. 
+            However, current trends emphasize the importance of personalization and precision in every cut. This is why the "Tailored Just for You" concept is so relevant—each garment must be able to adapt to the wearer's body shape and lifestyle. Behind this concept lies a complex process, starting from the careful selection of materials,
+             meticulous measurements, and culminating in precision stitching techniques that result in a "Perfect Fit."
+        </div>
+        <button class="read-more-btn" onclick="toggleArticle(this)">
+          Read More
+        </button>
+      </div>
+    </div>
+
+    <!-- Blog 2 -->
+    <div 
+      class="blog-card" 
+      id="blog2"
+      data-blog-content="for you only premium fashion high quality products with stunning designs article"
+    >
+      <video class="blog-video" autoplay muted loop poster="poster2.jpg">
+        <source src="asset/jasko.mp4" type="video/mp4">
+        Your browser does not support HTML5 video.
+      </video>
+
+      <div class="blog-content">
+        <h2>For You Only</h2>
+        <p>
+          Jasko Premium <br />
+          High-quality products with stunning designs.
+        </p>
+        <div class="full-article">
+          <p>
+            <strong>Full Article : </strong> The “For You Only” concept embodies a personalized experience for every groom. The jasko is crafted with meticulous attention to every detail—from measurements and materials to added accents such as embroidery or distinctive motifs tailored to the groom’s desires. This ensures 
+            that each suit is not merely clothing, but a work of art that reflects the personality and taste of its wearer.
+        </div>
+        <button class="read-more-btn" onclick="toggleArticle(this)">
+          Read More
+        </button>
+      </div>
+    </div>
+
+    <!-- Blog 3 -->
+    <div 
+      class="blog-card"
+      id="blog3"
+      data-blog-content="luxury in every stitch unparalleled craftsmanship style article"
+    >
+      <video class="blog-video" autoplay muted loop poster="poster3.jpg">
+        <source src="asset/cf.mp4" type="video/mp4">
+        Your browser does not support HTML5 video.
+      </video>
+
+      <div class="blog-content">
+        <h2>Luxury in Every Stitch</h2>
+        <p>
+          Experience unparalleled craftsmanship<br />
+          and style with every thread.
+        </p>
+        <div class="full-article">
+          <p>
+            <strong>Full Article : </strong> Luxury fashion is built on the foundation of craftsmanship that pays tribute to the time-honored traditions of tailoring and design. Each stitch is thoughtfully placed by skilled artisans who have honed their expertise over years of practice. Whether it’s the precise alignment of patterns, the delicate hand-finished details, 
+            or the subtle yet impactful embroidery, every thread reflects a commitment to quality that goes beyond aesthetics.
+          </p>
+        </div>
+        <button class="read-more-btn" onclick="toggleArticle(this)">
+          Read More
+        </button>
+      </div>
+    </div>
+
+    <!-- Blog 4 -->
+    <div 
+      class="blog-card" 
+      id="blog4"
+      data-blog-content="unmatched elegance redefining modern fashion timeless Lorem ipsum article"
+    >
+      <video class="blog-video" autoplay muted loop poster="poster4.jpg">
+        <source src="asset/hm.mp4" type="video/mp4">
+        Your browser does not support HTML5 video.
+      </video>
+
+      <div class="blog-content">
+        <h2>Tailored Suit</h2>
+        <p>
+          Tailored to Perfection, <br />
+          Designed for Distinction
+        </p>
+        <div class="full-article">
+          <p>
+            <strong>Full Article : </strong> Unmatched elegance is embodied in every stitch of 
+            a perfectly crafted tailored suit. It redefines modern fashion by merging state-of-the-art design 
+            with the art of traditional tailoring—creating garments that are as sophisticated as they are timeless. For those who demand nothing but the best, a tailored suit is the ultimate expression 
+            of personal style, a harmonious blend of precision, innovation, and luxury.
+            Embrace the art of tailored perfection and step into a world where every thread speaks of excellence, ensuring that your fashion statement remains as unique and distinguished as you are.
+          </p>
+        </div>
+        <button class="read-more-btn" onclick="toggleArticle(this)">
+          Read More
+        </button>
+      </div>
+    </div>
+
+
+  </div>
+</div>
+
+<script>
+  // FUNGSI PENCARIAN (SEARCH BLOG)
+  function searchBlog() {
+    const input = document.getElementById('blogSearch').value.toLowerCase();
+    const blogCards = document.querySelectorAll('.blog-card');
+
+    blogCards.forEach(card => {
+      const content = card.getAttribute('data-blog-content').toLowerCase();
+      if (content.includes(input)) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // FUNGSI TOGGLE READ MORE / READ LESS
+  function toggleArticle(button) {
+    const fullArticle = button.parentElement.querySelector('.full-article');
+    if (fullArticle.style.display === 'none' || fullArticle.style.display === '') {
+      fullArticle.style.display = 'block';
+      button.textContent = 'Read Less';
+    } else {
+      fullArticle.style.display = 'none';
+      button.textContent = 'Read More';
+    }
+  }
+
+  // OTOMATIS SCROLL & BUKA ARTIKEL JIKA ADA HASH DI URL
+  window.addEventListener('DOMContentLoaded', () => {
+    if (window.location.hash) {
+      // Ambil ID setelah tanda #
+      const anchor = window.location.hash.substring(1); 
+      // Cari elemen blog-card dengan ID tersebut
+      const blogCard = document.getElementById(anchor);
+      if (blogCard) {
+        // Scroll ke blog-card
+        blogCard.scrollIntoView({ behavior: 'smooth' });
+        // Buka artikel (jika ingin otomatis Read More)
+        const readMoreBtn = blogCard.querySelector('.read-more-btn');
+        if (readMoreBtn) {
+          toggleArticle(readMoreBtn);
+        }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
